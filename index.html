@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DermaGlow Clinical · Sueroterapia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #f7f4f1;
+      --bg2:        #ede8e3;
+      --bg3:        #e3dbd4;
+      --card:       #fdfcfb;
+      --teal:       #6fa8bf;
+      --teal2:      #9fc8d8;
+      --teal-soft:  #e2eff5;
+      --rose:       #c9a09a;
+      --text:       #28201c;
+      --muted:      #8a7b76;
+      --border:     rgba(111,168,191,0.18);
+      --border-neu: rgba(160,140,130,0.18);
+      --ease:       cubic-bezier(0.22,1,0.36,1);
+      --font-d:     'Cormorant Garamond', Georgia, serif;
+      --font-b:     'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-b);
+      font-weight: 300;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(247,244,241,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-neu);
+      transition: padding .4s var(--ease), box-shadow .4s;
+    }
+    .nav-logo { text-decoration: none; line-height: 1.1; }
+    .nav-logo-main { display: block; font-family: var(--font-d); font-size: 1.4rem; font-weight: 600; color: var(--text); letter-spacing: .03em; }
+    .nav-logo-sub  { display: block; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--teal); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; transition: color .25s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal); border: none; color: #fff;
+      padding: .55rem 1.4rem; border-radius: 100px;
+      font-family: var(--font-b); font-size: .78rem; font-weight: 500; letter-spacing: .05em;
+      cursor: pointer; transition: background .25s, transform .2s;
+    }
+    .nav-cta:hover { background: #5a92a8; transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    #inicio {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 6% 4rem;
+      gap: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; top: -12%; right: -6%;
+      width: 52vw; height: 52vw; max-width: 680px;
+      background: radial-gradient(circle, rgba(111,168,191,.13) 0%, transparent 68%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero-blob2 {
+      position: absolute; bottom: -5%; left: -4%;
+      width: 34vw; height: 34vw;
+      background: radial-gradient(circle, rgba(201,160,154,.1) 0%, transparent 68%);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero-left { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--teal-soft); color: var(--teal);
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      padding: .4rem 1rem; border-radius: 100px; margin-bottom: 1.75rem;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.65)} }
+    h1 {
+      font-family: var(--font-d);
+      font-size: clamp(2.6rem,5.5vw,4.2rem);
+      font-weight: 300; line-height: 1.1;
+      margin-bottom: 1.5rem; color: var(--text);
+    }
+    h1 em { font-style: italic; color: var(--teal); font-weight: 400; }
+    .hero-desc { font-size: 1rem; color: var(--muted); max-width: 440px; margin-bottom: 2.5rem; line-height: 1.8; }
+    .hero-btns { display: flex; gap: .85rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal); color: #fff; border: none;
+      padding: .88rem 2rem; font-family: var(--font-b); font-size: .85rem; font-weight: 500;
+      letter-spacing: .04em; cursor: pointer; text-decoration: none;
+      border-radius: 100px; display: inline-flex; align-items: center; gap: .45rem;
+      transition: background .25s, transform .25s var(--ease), box-shadow .25s;
+    }
+    .btn-primary:hover { background: #5a92a8; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(111,168,191,.28); }
+    .btn-ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border-neu);
+      padding: .88rem 2rem; font-family: var(--font-b); font-size: .85rem; font-weight: 300;
+      cursor: pointer; text-decoration: none; border-radius: 100px;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+    .hero-right { position: relative; z-index: 1; }
+    .hero-img {
+      width: 100%; aspect-ratio: 4/5;
+      background: var(--bg3); border-radius: 28px; overflow: hidden;
+      border: 1px solid var(--border-neu);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .82rem; letter-spacing: .08em;
+      position: relative;
+    }
+    .hero-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(111,168,191,.09) 0%, transparent 55%);
+    }
+    .float-card {
+      position: absolute; bottom: -1rem; left: -1.5rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1rem 1.25rem;
+      display: flex; align-items: center; gap: .8rem;
+      box-shadow: 0 10px 36px rgba(111,168,191,.16);
+    }
+    .float-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--teal-soft); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+    .float-lbl { font-size: .68rem; color: var(--muted); }
+    .float-val { font-family: var(--font-d); font-size: 1.1rem; color: var(--text); font-weight: 600; }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 5.5rem 6%; }
+    .inner { max-width: 1160px; margin: 0 auto; }
+    .sec-lbl { font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; color: var(--teal); margin-bottom: .6rem; }
+    h2 { font-family: var(--font-d); font-size: clamp(1.9rem,4vw,2.9rem); font-weight: 300; line-height: 1.15; margin-bottom: 1rem; color: var(--text); }
+    h2 em { font-style: italic; color: var(--teal); }
+    .sec-line { width: 36px; height: 1.5px; background: var(--teal2); margin-bottom: 1.5rem; border-radius: 2px; }
+
+    /* ─── SERVICIOS ─── */
+    #servicios { background: var(--bg2); }
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(256px,1fr)); gap: 1.1rem; }
+    .svc-card {
+      background: var(--card); border: 1px solid var(--border-neu); border-radius: 22px;
+      padding: 2rem 1.75rem; transition: transform .45s var(--ease), box-shadow .45s; cursor: default;
+    }
+    .svc-card:hover { transform: translateY(-5px); box-shadow: 0 18px 50px rgba(111,168,191,.13); }
+    .svc-ico { width: 50px; height: 50px; border-radius: 15px; background: var(--teal-soft); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; margin-bottom: 1.25rem; }
+    .svc-card h3 { font-family: var(--font-d); font-size: 1.25rem; font-weight: 600; margin-bottom: .55rem; color: var(--text); }
+    .svc-card p { font-size: .87rem; color: var(--muted); line-height: 1.7; }
+    .svc-tag { display: inline-block; margin-top: 1.1rem; background: var(--teal-soft); color: var(--teal); font-size: .68rem; letter-spacing: .1em; padding: .28rem .85rem; border-radius: 100px; }
+
+    /* ─── BENEFICIOS ─── */
+    #beneficios { background: var(--bg); }
+    .bene-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .bene-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .bene-box {
+      background: var(--card); border: 1px solid var(--border-neu); border-radius: 20px; padding: 1.5rem;
+      transition: transform .45s var(--ease);
+    }
+    .bene-box:hover { transform: translateY(-4px); }
+    .bene-box:nth-child(even) { margin-top: 1.5rem; }
+    .bene-n { font-family: var(--font-d); font-size: 2.2rem; font-weight: 600; color: var(--teal); line-height: 1; margin-bottom: .3rem; }
+    .bene-lbl { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+    .bene-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .bene-list li { display: flex; align-items: flex-start; gap: .85rem; font-size: .93rem; color: var(--muted); }
+    .chk { width: 22px; height: 22px; border-radius: 50%; background: var(--teal-soft); color: var(--teal); display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* ─── INSTAGRAM ─── */
+    #instagram { background: var(--bg2); }
+    .ig-top { text-align: center; max-width: 520px; margin: 0 auto 2.8rem; }
+    .ig-handle {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .86rem; color: var(--teal); text-decoration: none;
+      border: 1px solid var(--border); padding: .42rem 1.1rem; border-radius: 100px;
+      margin-bottom: 1.25rem; transition: background .25s;
+    }
+    .ig-handle:hover { background: var(--teal-soft); }
+    
+    .ig-grid-real {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .ig-post-item {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-neu);
+      display: flex;
+      justify-content: center;
+      transition: transform .4s var(--ease);
+    }
+    .ig-post-item:hover { transform: translateY(-5px); }
+    .instagram-media {
+      margin: 0 !important;
+      width: 100% !important;
+      min-width: 300px !important;
+    }
+    .ig-cta-wrap { text-align: center; margin-top: 2.5rem; }
+
+    /* ─── CONTACTO ─── */
+    #contacto { background: var(--bg); }
+    .cto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .cto-info p.desc { color: var(--muted); font-size: .94rem; margin-bottom: 2rem; }
+    .info-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .info-row { display: flex; align-items: center; gap: 1rem; }
+    .info-ico { width: 44px; height: 44px; border-radius: 13px; background: var(--teal-soft); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .info-sublbl { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: .18rem; }
+    .info-v { font-size: .93rem; color: var(--text); }
+    .info-v a { color: var(--text); text-decoration: none; transition: color .2s; }
+    .info-v a:hover { color: var(--teal); }
+    .cto-form { display: flex; flex-direction: column; gap: 1rem; }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .f-field { display: flex; flex-direction: column; gap: .38rem; }
+    .f-field label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .f-field input, .f-field textarea, .f-field select {
+      background: var(--card); border: 1px solid var(--border-neu); border-radius: 12px;
+      padding: .78rem 1rem; color: var(--text);
+      font-family: var(--font-b); font-size: .9rem; font-weight: 300;
+      outline: none; appearance: none;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .f-field input:focus, .f-field textarea:focus, .f-field select:focus {
+      border-color: var(--teal2); box-shadow: 0 0 0 3px rgba(111,168,191,.12);
+    }
+    .f-field textarea { min-height: 110px; resize: vertical; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--text); color: rgba(255,255,255,.5); padding: 2.8rem 6%; }
+    .foot-in { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .foot-logo-m { display: block; font-family: var(--font-d); font-size: 1.25rem; font-weight: 600; color: #fff; }
+    .foot-logo-s { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--teal2); }
+    .foot-copy { font-size: .76rem; }
+    .foot-links { display: flex; gap: 1.5rem; }
+    .foot-links a { font-size: .76rem; color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+    .foot-links a:hover { color: var(--teal2); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 860px) {
+      #inicio { grid-template-columns: 1fr; padding-top: 6rem; }
+      .hero-right { display: none; }
+      .bene-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .cto-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .f-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="#inicio" class="nav-logo">
+      <span class="nav-logo-main">DermaGlow</span>
+      <span class="nav-logo-sub">Clinical · Sueroterapia</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#instagram">Instagram</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.querySelector('#contacto').scrollIntoView({behavior:'smooth'})">Reservar sesión</button>
+  </nav>
+
+  <section id="inicio">
+    <div class="hero-blob"></div>
+    <div class="hero-blob2"></div>
+    <div class="hero-left">
+      <div class="hero-badge"><div class="pulse"></div>Sesiones disponibles</div>
+      <h1>Tu bienestar<br>comienza <em>desde adentro</em></h1>
+      <p class="hero-desc">Sueroterapia de alta calidad para hidratar, recuperar y revitalizar tu cuerpo. Resultados que se sienten desde la primera sesión.</p>
+      <div class="hero-btns">
+        <a href="#contacto" class="btn-primary">Agendar sesión ✦</a>
+        <a href="#servicios" class="btn-ghost">Ver tratamientos</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img">
+        [ Foto principal ]
+        <div class="float-card">
+          <div class="float-icon">💧</div>
+          <div><div class="float-lbl">Hidratación IV</div><div class="float-val">100% seguro</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="inner">
+      <div style="max-width:520px;margin-bottom:3.5rem;">
+        <p class="sec-lbl">Nuestros tratamientos</p>
+        <h2>Sesiones diseñadas <em>para ti</em></h2>
+        <div class="sec-line"></div>
+        <p style="color:var(--muted);font-size:.93rem;">Cada suero es formulado según tus necesidades, aplicado por profesionales certificados en un ambiente seguro y cómodo.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card"><div class="svc-ico">💧</div><h3>Hidratación Pura</h3><p>Solución salina enriquecida para recuperar niveles óptimos de hidratación. Ideal post-ejercicio o ante fatiga.</p><span class="svc-tag">45 – 60 min</span></div>
+        <div class="svc-card"><div class="svc-ico">✨</div><h3>Glow Vitamínico</h3><p>Cóctel de vitamina C, B12 y minerales para luminosidad desde adentro. Resultado visible en piel, cabello y uñas.</p><span class="svc-tag">60 min</span></div>
+        <div class="svc-card"><div class="svc-ico">⚡</div><h3>Energy Boost</h3><p>Magnesio, zinc y complejo B para recuperar energía y reducir el estrés oxidativo. Efecto inmediato.</p><span class="svc-tag">45 min</span></div>
+        <div class="svc-card"><div class="svc-ico">🛡️</div><h3>Inmuno Protector</h3><p>Refuerza tus defensas con altas dosis de vitamina C y zinc. Perfecto en cambios de temporada.</p><span class="svc-tag">60 – 90 min</span></div>
+        <div class="svc-card"><div class="svc-ico">🌿</div><h3>Detox Profundo</h3><p>Glutatión y antioxidantes premium para eliminación de toxinas y mejora de la función hepática.</p><span class="svc-tag">75 min</span></div>
+        <div class="svc-card"><div class="svc-ico">💬</div><h3>Sesión Personalizada</h3><p>Evaluación previa y formulación a medida según tus objetivos de bienestar únicos.</p><span class="svc-tag">A consultar</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beneficios">
+    <div class="inner">
+      <div class="bene-wrap">
+        <div>
+          <p class="sec-lbl">¿Por qué elegirnos?</p>
+          <h2>Resultados que <em>se sienten</em></h2>
+          <div class="sec-line"></div>
+          <p style="color:var(--muted);font-size:.93rem;">La sueroterapia intravenosa entrega nutrientes directamente al torrente sanguíneo con absorción del 100%, muy superior a suplementos orales.</p>
+          <ul class="bene-list">
+            <li><span class="chk">✓</span>Aplicación por profesionales de salud certificados</li>
+            <li><span class="chk">✓</span>Insumos estériles y de grado clínico</li>
+            <li><span class="chk">✓</span>Fórmulas personalizadas según tu estado de salud</li>
+            <li><span class="chk">✓</span>Ambiente privado, cómodo y sin esperas</li>
+            <li><span class="chk">✓</span>Seguimiento post-sesión incluido</li>
+          </ul>
+        </div>
+        <div class="bene-nums">
+          <div class="bene-box"><div class="bene-n">100%</div><div class="bene-lbl">Absorción intravenosa directa</div></div>
+          <div class="bene-box"><div class="bene-n">30'</div><div class="bene-lbl">Resultados perceptibles en minutos</div></div>
+          <div class="bene-box"><div class="bene-n">+500</div><div class="bene-lbl">Sesiones realizadas con éxito</div></div>
+          <div class="bene-box"><div class="bene-n">★ 5</div><div class="bene-lbl">Valoración promedio de clientas</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instagram">
+    <div class="inner">
+      <div class="ig-top">
+        <p class="sec-lbl">Síguenos</p>
+        <h2>Nuestra comunidad <em>en Instagram</em></h2>
+        <a href="https://www.instagram.com/dermaglow_clinical" target="_blank" rel="noopener" class="ig-handle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          @dermaglow_clinical
+        </a>
+      </div>
+      
+      <div class="ig-grid-real">
+        <div class="ig-post-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DV1nHSqgcQY/" data-instgrm-version="14"></blockquote>
+        </div>
+        <div class="ig-post-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DO_J0RcDrsY/" data-instgrm-version="14"></blockquote>
+        </div>
+        <div class="ig-post-item">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DUGVKJcjpJZ/" data-instgrm-version="14"></blockquote>
+        </div>
+      </div>
+
+      <div class="ig-cta-wrap">
+        <a href="https://www.instagram.com/dermaglow_clinical" target="_blank" rel="noopener" class="btn-primary">Ver perfil completo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="inner">
+      <div class="cto-grid">
+        <div class="cto-info">
+          <p class="sec-lbl">Contacto</p>
+          <h2>¿Lista para tu <em>primera sesión</em>?</h2>
+          <div class="sec-line"></div>
+          <p class="desc">Escríbenos o llena el formulario y te contactamos en menos de 24 horas para coordinar tu cita.</p>
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-ico">📞</div>
+              <div><div class="info-sublbl">WhatsApp</div><div class="info-v"><a href="https://wa.me/56937335820" target="_blank">+56 9 3733 5820</a></div></div>
+            </div>
+            <div class="info-row">
+              <div class="info-ico">📧</div>
+              <div><div class="info-sublbl">Email</div><div class="info-v"><a href="mailto:contacto@dermaglow.cl">contacto@dermaglow.cl</a></div></div>
+            </div>
+            <div class="info-row">
+              <div class="info-ico">📍</div>
+              <div><div class="info-sublbl">Ubicación</div><div class="info-v">1 Norte, 461 Oficina 407 Edificio Campus, Viña del Mar</div></div>
+            </div>
+            <div class="info-row">
+              <div class="info-ico">🕐</div>
+              <div><div class="info-sublbl">Horario</div><div class="info-v">Lun – Sáb · 9:00 a 19:00 hrs</div></div>
+            </div>
+          </div>
+        </div>
+        <form action="https://formspree.io/f/xvzvgrpv" method="POST" class="cto-form">
+          <div class="f-row">
+            <div class="f-field"><label>Nombre</label><input type="text" name="nombre" placeholder="Tu nombre" required></div>
+            <div class="f-field"><label>Teléfono</label><input type="tel" name="telefono" placeholder="+56 9 …"></div>
+          </div>
+          <div class="f-field"><label>Email</label><input type="email" name="email" placeholder="tu@email.com" required></div>
+          <div class="f-field">
+            <label>Sesión de interés</label>
+            <select name="tratamiento">
+              <option value="">Selecciona un tratamiento</option>
+              <option>Hidratación Pura</option>
+              <option>Glow Vitamínico</option>
+              <option>Energy Boost</option>
+              <option>Inmuno Protector</option>
+              <option>Detox Profundo</option>
+              <option>Sesión Personalizada</option>
+            </select>
+          </div>
+          <div class="f-field"><label>Mensaje</label><textarea name="mensaje" placeholder="¿Alguna consulta o condición que debamos considerar?"></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:.5rem;">Enviar solicitud ✦</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-in">
+      <div>
+        <span class="foot-logo-m">DermaGlow</span>
+        <span class="foot-logo-s">Clinical · Sueroterapia</span>
+      </div>
+      <p class="foot-copy">© 2026 DermaGlow Clinical · Todos los derechos reservados</p>
+      <div class="foot-links">
+        <a href="https://www.instagram.com/dermaglow_clinical" target="_blank" rel="noopener">Instagram</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script async src="//www.instagram.com/embed.js"></script>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY > 55;
+      nav.style.padding = s ? '.75rem 6%' : '1.2rem 6%';
+      nav.style.boxShadow = s ? '0 2px 30px rgba(111,168,191,.1)' : 'none';
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      ['.hero-badge','h1','.hero-desc','.hero-btns'].forEach((sel,i) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        Object.assign(el.style, { opacity:'0', transform:'translateY(20px)', transition:`opacity .9s cubic-bezier(.22,1,.36,1) ${i*.13}s, transform .9s cubic-bezier(.22,1,.36,1) ${i*.13}s` });
+        requestAnimationFrame(() => requestAnimationFrame(() => { el.style.opacity='1'; el.style.transform='translateY(0)'; }));
+      });
+    });
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          setTimeout(() => { e.target.style.opacity='1'; e.target.style.transform='translateY(0) scale(1)'; }, +e.target.dataset.d||0);
+        }
+      });
+    }, { threshold: .07 });
+
+    document.querySelectorAll('.svc-card,.bene-box,.info-row').forEach((el,i) => {
+      Object.assign(el.style, { opacity:'0', transform:'translateY(26px) scale(.98)', transition:`.75s cubic-bezier(.22,1,.36,1)` });
+      el.dataset.d = (i%4)*65;
+      obs.observe(el);
+    });
+  </script>
+</body>
+</html>
